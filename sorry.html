@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .card-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .card-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+
+        .primary-btn {
+            background-color: #6c5ce7;
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .primary-btn:hover {
+            background-color: #5b4bc4;
+            transform: scale(1.05);
+        }
+
+        .secondary-btn {
+            background-color: #f1f2f6;
+            color: #333;
+        }
+
+        .secondary-btn:hover {
+            background-color: #dfe4ea;
+        }
+
+        /* Success State Styles */
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            color: #27ae60;
+            font-weight: 600;
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="emoji" id="mainEmoji">🥺</div>
+        
+        <div id="contentArea">
+            <h1>I messed up...</h1>
+            <p>
+                I know I haven't been giving you enough attention lately. 
+                I got caught up in my own world, but that's no excuse for ignoring a friend like you.
+                <br><br>
+                Can you forgive me?
+            </p>
+            
+            <div class="btn-group">
+                <button class="secondary-btn" onclick="makeSad()">No, suffer</button>
+                <button class="primary-btn" id="forgiveBtn">I Forgive You ❤️</button>
+            </div>
+        </div>
+
+        <div id="successArea" class="hidden">
+            <h1>Yay! 🎉</h1>
+            <p>I promise to do better. Let's hang out soon!</p>
+            <div class="emoji">👯‍♂️</div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const forgiveBtn = document.getElementById('forgiveBtn');
+        const mainEmoji = document.getElementById('mainEmoji');
+        const contentArea = document.getElementById('contentArea');
+        const successArea = document.getElementById('successArea');
+
+        forgiveBtn.addEventListener('click', () => {
+            // 1. Change the Emoji
+            mainEmoji.innerHTML = "🥰";
+            mainEmoji.style.transform = "scale(1.2) rotate(10deg)";
+
+            // 2. Switch Content
+            contentArea.classList.add('hidden');
+            successArea.classList.remove('hidden');
+            
+            // 3. Trigger Confetti
+            triggerConfetti();
+        });
+
+        function makeSad() {
+            // A playful interaction if they click "No"
+            const sadEmojis = ["😭", "💔", "😞", "🏳️"];
+            mainEmoji.innerHTML = sadEmojis[Math.floor(Math.random() * sadEmojis.length)];
+            mainEmoji.style.transform = "scale(0.8)";
+            alert("Ouch! Please give me one more chance? 🥺");
+        }
+
+        function triggerConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var random = function(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              // since particles fall down, start a bit higher than random
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: random(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
